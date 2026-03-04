@@ -1,0 +1,25 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h1>Sell Product: {{ product.name }}</h1>
+
+<p>
+    Current Stock: 
+    {% if product.quantity <= product.low_stock_threshold %}
+        <strong style="color: red;">{{ product.quantity }}</strong>
+        <em>(Low Stock!)</em>
+    {% else %}
+        <strong>{{ product.quantity }}</strong>
+    {% endif %}
+</p>
+
+<p>Low Stock Threshold: {{ product.low_stock_threshold }}</p>
+
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <input type="submit" value="Sell" class="default">
+  <a href="{% url 'admin:inventory_product_change' product.id %}">Cancel</a>
+</form>
+{% endblock %}
+
+

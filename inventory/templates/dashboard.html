@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Supermarket Dashboard</h2>
+
+<h3 style="color:red;">Expired Batches</h3>
+{% if expired_batches %}
+  <ul>
+    {% for batch in expired_batches %}
+      <li>{{ batch.product.name }} - Batch: {{ batch.batch_number }} | Expired on: {{ batch.expiry_date }}</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No expired batches.</p>
+{% endif %}
+
+<h3 style="color:orange;">Expiring Soon (Next 7 Days)</h3>
+{% if expiring_soon_batches %}
+  <ul>
+    {% for batch in expiring_soon_batches %}
+      <li>{{ batch.product.name }} - Batch: {{ batch.batch_number }} | Expires on: {{ batch.expiry_date }} | Remaining Qty: {{ batch.quantity_remaining }}</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No batches expiring soon.</p>
+{% endif %}
+
+{% endblock %}

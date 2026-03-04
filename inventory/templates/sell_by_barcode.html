@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Sell Product by Barcode</h2>
+
+<form method="post" id="sellForm">
+  {% csrf_token %}
+  
+  <!-- Render Django form fields -->
+  {{ form.as_p }}
+  
+  <button type="submit">Sell</button>
+</form>
+
+{% for message in messages %}
+  <p class="message" data-type="{{ message.tags }}">
+    {{ message }}
+  </p>
+{% endfor %}
+
+<!-- Success & error sounds -->
+<audio id="successSound" src="{% static 'sounds/success.mp3' %}" preload="auto"></audio>
+<audio id="errorSound" src="{% static 'sounds/error.mp3' %}" preload="auto"></audio>
+
+<!-- JavaScript for auto-clear, focus, and sounds -->
+<script>
+  const form = document.getElementById('sellForm');
+  const barcodeInput = document.getElementById('id_barcode'); // Django generates id for form field
+  const qtyInput = document.getElementById('id_quantity');    // Django generates id for quantity field
+
+  form.addEventListener('submit', () => {
+    // Clear barcode input after submit
+    barcodeInput.value = '';
+    // Reset quantity to 1
+    qtyInput.value = 1;
+    // Keep focus on barcode input
+    setTimeout(() => { barcodeInput.focus(); }, 50);
+  });
+
+  // Auto-select quantity when focused
+  qtyInput.addEventListener('focus', () => qtyInput.select());
+
+  // Play sound based on messages
+  const messages = document.querySelectorAll('.message');
+  messages.forEach(msg => {
+    const type = msg.dataset.type;
+    if (type === 'success') {
+      document.getElementById('successSound').play();
+    } else if (type === 'error') {
+      document.getElementById('errorSound').play();
+    }
+  });
+</script>
+
+{% endblock %}
